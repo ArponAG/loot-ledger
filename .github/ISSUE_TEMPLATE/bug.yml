@@ -1,0 +1,32 @@
+name: Something is broken
+description: A count that's wrong, a crash, or the panel not showing.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did in game, and what Loot Ledger showed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: The check line
+      description: The grey line at the top of Loot Ledger's settings, while in the zone where it went wrong.
+  - type: textarea
+    id: picture
+    attributes:
+      label: Screenshot
+      description: Drop a picture of the panel here if it helps.
+  - type: input
+    id: version
+    attributes:
+      label: GameHelper2 version
+      description: Like 3.0.3, and the Loot Ledger commit (git log -1 --oneline).

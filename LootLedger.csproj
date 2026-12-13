@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <NoWarn>1701;1702;1591</NoWarn>
+    <!-- cloned into GameHelper2\Plugins\LootLedger, or next to a GameHelper2 folder -->
+    <GameHelperDir Condition="'$(GameHelperDir)' == '' And Exists('$(MSBuildProjectDirectory)\..\..\GameHelper\GameHelper.csproj')">$(MSBuildProjectDirectory)\..\..</GameHelperDir>
+    <GameHelperDir Condition="'$(GameHelperDir)' == ''">$(MSBuildProjectDirectory)\..\GameHelper2</GameHelperDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(GameHelperDir)\GameHelper\GameHelper.csproj">
+      <Private>false</Private>
+      <CopyLocalSatelliteAssemblies>false</CopyLocalSatelliteAssemblies>
+    </ProjectReference>
+  </ItemGroup>
+
+  <Target Name="CopyToGameHelper" AfterTargets="Build">
+    <Copy SourceFiles="$(OutDir)$(TargetName)$(TargetExt);$(OutDir)$(TargetName).pdb;default-art.json"
+          DestinationFolder="$(GameHelperDir)\GameHelper\bin\$(Configuration)\net10.0-windows\win-x64\Plugins\$(ProjectName)"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

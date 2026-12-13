@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <Version>1.0.0</Version>
     <OutputType>Library</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -21,7 +22,11 @@
   </ItemGroup>
 
   <Target Name="CopyToGameHelper" AfterTargets="Build">
-    <Copy SourceFiles="$(OutDir)$(TargetName)$(TargetExt);$(OutDir)$(TargetName).pdb;default-art.json"
+    <ItemGroup>
+      <PluginFiles Include="$(OutDir)$(TargetName)$(TargetExt);default-art.json" />
+      <PluginFiles Include="$(OutDir)$(TargetName).pdb" Condition="Exists('$(OutDir)$(TargetName).pdb')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PluginFiles)"
           DestinationFolder="$(GameHelperDir)\GameHelper\bin\$(Configuration)\net10.0-windows\win-x64\Plugins\$(ProjectName)"
           SkipUnchangedFiles="true" />
   </Target>

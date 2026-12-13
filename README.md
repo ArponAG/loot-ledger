@@ -16,6 +16,16 @@ The game only keeps items in memory when they're close to you, so Loot Ledger on
 
 ## Install
 
+### Download
+
+1. Download `LootLedger-x.y.z.zip` from the [latest release](https://github.com/ArponAG/loot-ledger/releases/latest).
+2. Close GameHelper, then unzip it into GameHelper's `Plugins` folder, so you get `Plugins\LootLedger\LootLedger.dll`.
+3. Start GameHelper, open the settings and turn on **LootLedger** in the plugin list.
+
+Each release says which GameHelper2 version it was built for. If yours is a lot older or newer and the plugin doesn't load, build it from source below.
+
+### Build from source
+
 You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and Git.
 
 1. Get GameHelper2 and put Loot Ledger in its `Plugins` folder:
@@ -45,6 +55,8 @@ The icons come from your own PoE2 install, so no game art ships with the plugin.
 pip install pyooz==0.0.8 Pillow==13.0.0
 python Plugins/LootLedger/tools/export_icons.py "C:\path\to\Path of Exile 2"
 ```
+
+The script needs a GameHelper2 source folder for its file reader, so this step works with the build from source. With the download, add `--gamehelper C:\path\to\GameHelper2-source --plugin C:\path\to\GameHelper\Plugins\LootLedger`.
 
 Point it at the folder that has `Bundles2` in it. Loot Ledger also notes the art of new items it sees while you play, so running the script again later adds icons for those.
 

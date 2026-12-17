@@ -536,7 +536,7 @@ namespace LootLedger
         {
             if (this.Settings.Panel == PanelMode.Never ||
                 Core.States.GameCurrentState != GameStateTypes.InGameState ||
-                (this.Settings.HideWhenGameNotFocused && !Core.Process.Foreground))
+                (this.Settings.HideWhenGameNotFocused && !Focus.GameOrOverlay()))
             {
                 return false;
             }
@@ -584,7 +584,7 @@ namespace LootLedger
 
         private void DrawPopup()
         {
-            if (DateTime.UtcNow > this.popupUntil || (this.Settings.HideWhenGameNotFocused && !Core.Process.Foreground))
+            if (DateTime.UtcNow > this.popupUntil || (this.Settings.HideWhenGameNotFocused && !Focus.GameOrOverlay()))
             {
                 return;
             }
